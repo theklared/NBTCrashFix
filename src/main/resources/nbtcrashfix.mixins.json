@@ -1,0 +1,11 @@
+{
+  "required": true,
+  "package": "net.mll.nbtcrashfix.mixin",
+  "compatibilityLevel": "${java}",
+  "mixins": [
+    "ConnectionExceptionMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

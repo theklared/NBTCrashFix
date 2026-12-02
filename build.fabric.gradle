@@ -1,0 +1,128 @@
+plugins {
+    // This plugin applies the correct loom variant based on the Minecraft version
+    id 'dev.kikugie.loom-back-compat'
+}
+
+// DO NOT set group = ...!
+version = "${sc.properties.get('mod.version')}+${sc.current.version}"
+base.archivesName = "${sc.properties.get('mod.id')}-fabric"
+
+def requiredJava =
+    sc.current.parsed.matches('>=26.1')   ? JavaVersion.VERSION_25 :
+    sc.current.parsed.matches('>=1.20.5') ? JavaVersion.VERSION_21 :
+    sc.current.parsed.matches('>=1.18')   ? JavaVersion.VERSION_17 :
+    sc.current.parsed.matches('>=1.17')   ? JavaVersion.VERSION_16 :
+                                            JavaVersion.VERSION_1_8
+
+// This can be used for publishing on Modrinth and Curseforge
+def compatibleVersions = (sc.properties.rawOrNull('mod', 'mc_releases')?.asList() ?: [])
+    .collect { it.toString() }
+
+loom {
+    fabricModJsonPath = rootProject.file('src/main/resources/fabric.mod.json') // Useful for interface injection
+    accessWidenerPath = sc.process(
+        rootProject.file('src/main/resources/nbtcrashfix.ct'),
+        'build/processed.ct'
+    )
+
+    decompilerOptions.named('vineflower') {
+        options.put('mark-corresponding-synthetics', '1') // Adds names to lambdas - useful for mixins
+    }
+
+    runConfigs.all {
+        preferGradleTask = true
+        generateRunConfig = true
+        runDirectory = rootProject.file('run') // Shares the run directory between versions
+        jvmArguments.add('-Dmixin.debug.export=true') // Exports transformed classes for debugging
+    }
+}
+
+repositories {
+    maven { url 'https://maven.wispforest.io/releases/' }
+
+    // since owo 0.13.0, jitpack is required for kdl4j
+    maven { url 'https://jitpack.io' }
+
+    maven {
+        name = "Terraformers"
+        url = "https://maven.terraformersmc.com/"
+    }
+}
+
+dependencies {
+    /**
+     * Fetches only the required Fabric API modules to not waste time downloading all of them for each version.
+     * @see <a href="https://github.com/FabricMC/fabric">List of Fabric API modules</a>
+     */
+    def fapi = { String... modules ->
+        modules.each { modImplementation fabricApi.module(it, sc.properties.get('deps.fabric_api')) }
+    }
+
+    minecraft "com.mojang:minecraft:${sc.current.version}"
+    // Applies Mojang Mappings on obfuscated versions
+    loomx.applyMojangMappings()
+
+    // Use `mod{dependency type}` even on 26.1+ - loom-back-compat converts them
+    modImplementation "net.fabricmc:fabric-loader:${sc.properties.get('deps.fabric_loader')}"
+    fapi 'fabric-lifecycle-events-v1', 'fabric-resource-loader-v0', 'fabric-content-registries-v0', 'fabric-registry-sync-v0'
+
+    // owo-lib for configurations
+    annotationProcessor modImplementation("io.wispforest:owo-lib:${sc.properties.get('deps.owo_version')}")
+
+    // Mod Menu implementation for testing
+    modImplementation("com.terraformersmc:modmenu:${sc.properties.get('deps.modmenu_version')}")
+}
+
+java {
+    withSourcesJar()
+    targetCompatibility = requiredJava
+    sourceCompatibility = requiredJava
+
+    toolchain {
+        vendor = JvmVendorSpec.ADOPTIUM
+        languageVersion = JavaLanguageVersion.of(requiredJava.majorVersion)
+    }
+}
+
+sourceSets.main.java {
+    exclude '**/NBTCrashFixNeoForge.java'
+}
+
+tasks.withType(ProcessResources).configureEach {
+    def mixinJava = "JAVA_${requiredJava.majorVersion}"
+    filesMatching('*.mixins.json') { expand('java': mixinJava) }
+}
+
+tasks.named('processResources') {
+    def register = { Map<String, String> map, String key, String property ->
+        def value = sc.properties.get(property)
+        inputs.property(key, value)
+        map[key] = value
+    }
+
+    def props = [:]
+    register(props, 'id', 'mod.id')
+    register(props, 'name', 'mod.name')
+    register(props, 'version', 'mod.version')
+    register(props, 'minecraft', 'mod.mc_compat')
+    register(props, 'authors', 'mod.authors')
+    register(props, 'description', 'mod.description')
+    register(props, 'source', 'mod.source')
+
+    filesMatching('fabric.mod.json') { expand(props) }
+
+    def mixinJava = "JAVA_${requiredJava.majorVersion}"
+    filesMatching('*.mixins.json') { expand('java': mixinJava) }
+
+    exclude 'META-INF/neoforge.mods.toml', 'META-INF/mods.toml', 'META-INF/accesstransformer.cfg', 'pack.mcmeta'
+}
+
+tasks.register('buildAndCollect', Copy) {
+    group = 'build'
+    description = 'Builds mod jars and copies results to `build/libs/{mod version}/`'
+
+    inputs.property('version', sc.properties.get('mod.version'))
+    // loomx.mod(Sources)Jar returns the jar task for the applied loom variant
+    from(loomx.modJar.flatMap { it.archiveFile }, loomx.modSourcesJar.flatMap { it.archiveFile })
+    into(rootProject.layout.buildDirectory.file("libs/${sc.properties.get('mod.version')}"))
+}

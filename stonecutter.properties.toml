@@ -1,0 +1,27 @@
+# See https://stonecutter.kikugie.dev/wiki/v2/reference/gradle-api/structured-properties
+mod.id = "nbtcrashfix"
+mod.name = "NBTCrashFix"
+mod.group = "net.mll"
+mod.version = "1.0.0"
+mod.authors = "theklared"
+mod.description = "Simple mod to prevent disconnections upon consuming packets containing malformed NBT data"
+mod.source = "https://github.com/theklared/NBTCrashFix"
+
+deps.fabric_loader = "0.20.1"
+loomx.loom_version = "1.20.0-alpha.35"
+
+["1.21.11"]
+# List of releases to be marked compatible on Modrinth/Curseforge
+mod.mc_releases = ["1.21.11"]
+
+[fabric."1.21.11"]
+# Mod compatibility range in fabric.mod.json/neoforge.mods.toml
+mod.mc_compat = "1.21.11"
+deps.fabric_api = "0.141.6+1.21.11"
+deps.owo_version = "0.13.0+1.21.11"
+deps.modmenu_version = "17.0.1"
+
+[neoforge."1.21.11"]
+# Mod compatibility range in fabric.mod.json/neoforge.mods.toml
+mod.mc_compat = "[1.21.11]"
+deps.neo_loader = "21.11.48"

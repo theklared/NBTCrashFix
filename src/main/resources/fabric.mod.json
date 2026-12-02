@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "id": "${id}",
+  "version": "${version}",
+  "name": "${name}",
+  "description": "${description}",
+  "authors": ["${authors}"],
+  "contact": {
+    "sources": "${source}",
+    "issues": "${source}/issues"
+  },
+  "license": "MIT",
+  "icon": "assets/${id}/icon.png",
+  "entrypoints": {
+    "client": [
+      "net.mll.nbtcrashfix.NBTCrashFixFabric"
+    ]
+  },
+  "mixins": [
+    "nbtcrashfix.mixins.json"
+  ],
+  "accessWidener": "nbtcrashfix.ct",
+  "depends": {
+    "fabricloader": ">=0.17",
+    "minecraft": "${minecraft}"
+  }
+}
