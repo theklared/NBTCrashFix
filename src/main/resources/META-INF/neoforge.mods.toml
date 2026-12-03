@@ -10,7 +10,7 @@ version = "${version}"
 authors = "${authors}"
 description = "${description}"
 
-#logoFile = "assets/${id}/icon.png"
+logoFile = "assets/${id}/banner.png"
 displayURL = "${source}"
 issueTrackerUrl = "${source}/issues"
 
