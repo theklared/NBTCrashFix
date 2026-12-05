@@ -4,6 +4,7 @@ package net.mll.nbtcrashfix;
 import net.fabricmc.api.ClientModInitializer;
 import net.mll.nbtcrashfix.config.ModSettings;
 import net.mll.nbtcrashfix.config.NBTCrashFixConfig;
+import net.mll.nbtcrashfix.config.Settings;
 
 public class NBTCrashFixFabric implements ClientModInitializer {
     public static final String MOD_ID = "nbtcrashfix";
@@ -11,8 +12,18 @@ public class NBTCrashFixFabric implements ClientModInitializer {
 
     @Override
     public void onInitializeClient() {
-        ModSettings.setCrashFixEnabled(CONFIG.isCrashFixEnabled());
-        CONFIG.<Boolean>optionForKey(CONFIG.keys.isCrashFixEnabled).observe(ModSettings::setCrashFixEnabled);
+        sync();
+        CONFIG.allOptions().values().forEach(option -> option.observe(v -> sync()));
+    }
+
+    private static void sync() {
+        ModSettings.set(new Settings(
+            CONFIG.isCrashFixEnabled(),
+            CONFIG.isItemFrameMarkerEnabled(),
+            CONFIG.shouldRenderText(),
+            CONFIG.itemFrameColor(),
+            CONFIG.renderScaleFactor()
+        ));
     }
 }
 //?}
