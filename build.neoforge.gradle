@@ -17,7 +17,13 @@ def requiredJava =
 def compatibleVersions = (sc.properties.rawOrNull('mod', 'mc_releases')?.asList() ?: [])
     .collect { it.toString() }
 
+
+repositories {
+    maven { url = "https://maven.shedaniel.me/" }
+}
+
 dependencies {
+    implementation "me.shedaniel.cloth:cloth-config-neoforge:21.11.152"
 }
 
 neoForge {

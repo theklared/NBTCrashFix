@@ -2,8 +2,4 @@
   "text.config.nbtcrashfix-config.title": "NBTCrashFix",
   "text.config.nbtcrashfix-config.option.isCrashFixEnabled": "Toggle Crash Fix",
   "text.config.nbtcrashfix-config.option.isCrashFixEnabled.tooltip": "Disabling will turn off protections from NBT-based crashes.",
-
-  "nbtcrashfix.configuration.title": "NBTCrashFix",
-  "nbtcrashfix.configuration.isCrashFixEnabled": "Toggle Crash Fix",
-  "nbtcrashfix.configuration.isCrashFixEnabled.tooltip": "Disabling will turn off protections from NBT-based crashes."
 }
