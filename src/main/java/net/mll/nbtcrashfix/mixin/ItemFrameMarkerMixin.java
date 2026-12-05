@@ -1,0 +1,77 @@
+package net.mll.nbtcrashfix.mixin;
+
+import net.minecraft.client.DeltaTracker;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.Font;
+import net.minecraft.client.gui.Gui;
+import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.decoration.ItemFrame;
+import net.mll.nbtcrashfix.config.ModSettings;
+import net.mll.nbtcrashfix.marker.MarkerStyle;
+import net.mll.nbtcrashfix.marker.ScreenPoint;
+import net.mll.nbtcrashfix.marker.WorldProjector;
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Unique;
+import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+
+@Mixin(Gui.class)
+public class ItemFrameMarkerMixin {
+	@Inject(method = "render", at = @At("TAIL"))
+	private void NCF$markers(GuiGraphics g, DeltaTracker delta, CallbackInfo ci) {
+		if (!ModSettings.get().isItemFrameMarkerEnabled())
+			return;
+
+		Minecraft mc = Minecraft.getInstance();
+		if (mc.level == null || mc.player == null || mc.options.hideGui)
+			return;
+
+		WorldProjector projector = WorldProjector.fromCamera(mc);
+		MarkerStyle style = MarkerStyle.fromSettings();
+
+		for (Entity entity : mc.level.entitiesForRendering()) {
+			if (!(entity instanceof ItemFrame frame))
+				continue;
+
+			ScreenPoint point = projector.project(frame.position());
+			if (point == null)
+				continue;
+
+			float scale = style.scaleAtDepth(point.depth());
+			int half = style.halfSize(scale);
+			g.fill(
+				point.x() - half,
+				point.y() - half,
+				point.x() + half,
+				point.y() + half,
+				style.color()
+			);
+
+			if (ModSettings.get().shouldRenderText())
+				drawDistanceLabel(
+					g,
+					mc.font,
+					point,
+					half,
+					scale,
+					Math.round(mc.player.distanceTo(frame)),
+					style.color(),
+					style.labelGap()
+				);
+		}
+	}
+
+	@Unique
+	private static void drawDistanceLabel(GuiGraphics g, Font font, ScreenPoint point, int markerHalf, float scale, int distance, int color, float labelGap) {
+		g.pose().pushMatrix();
+		g.pose().translate(
+			point.x() + markerHalf + labelGap * scale,
+			point.y() - font.lineHeight * scale / 2
+		);
+		g.pose().scale(scale, scale);
+		g.drawString(font, distance + "m", 0, 0, color, true);
+		g.pose().popMatrix();
+	}
+}
