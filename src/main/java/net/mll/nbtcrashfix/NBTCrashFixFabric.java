@@ -21,7 +21,7 @@ public class NBTCrashFixFabric implements ClientModInitializer {
             CONFIG.isCrashFixEnabled(),
             CONFIG.isItemFrameMarkerEnabled(),
             CONFIG.shouldRenderText(),
-            CONFIG.itemFrameColor(),
+            CONFIG.itemFrameColor().argb(),
             CONFIG.renderScaleFactor()
         ));
     }
