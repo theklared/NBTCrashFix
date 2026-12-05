@@ -43,7 +43,7 @@ public class ConnectionExceptionMixin {
 
     @Inject(method = "exceptionCaught", at = @At("HEAD"), cancellable = true)
     private void NCF$suppressDecodeCrash(ChannelHandlerContext ctx, Throwable cause, CallbackInfo ci) {
-        if (!ModSettings.isIsCrashFixEnabled())
+        if (!ModSettings.get().isCrashFixEnabled())
             return;
 
         if (!NCF$isSuppressibleDecodeFailure(cause))
