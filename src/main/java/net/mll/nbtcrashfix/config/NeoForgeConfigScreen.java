@@ -17,19 +17,19 @@ public class NeoForgeConfigScreen {
 		general.addEntry(eb.startBooleanToggle(Component.literal("Toggle Crash Fix"), isCrashFixEnabled.get())
 				.setDefaultValue(true)
 				.setSaveConsumer(isCrashFixEnabled::set)
-				.setTooltip(Component.literal("Disabling will turn off protections from NBT-based crashes."))
+				.setTooltip(Component.literal("Enables protection from malformed packets. Disabling restores vanilla behavior."))
 				.build());
 
 		general.addEntry(eb.startBooleanToggle(Component.literal("Toggle Item Frame Markers"), isItemFrameMarkerEnabled.get())
 			.setDefaultValue(false)
 			.setSaveConsumer(isItemFrameMarkerEnabled::set)
-			.setTooltip(Component.literal("Enabling will mark every visible Item Frame in a solid color on your HUD."))
+			.setTooltip(Component.literal("Enabling will draw solid-colored markers to your HUD on every rendered Item Frame."))
 			.build());
 
 		general.addEntry(eb.startBooleanToggle(Component.literal("Toggle Marker Text Rendering"), shouldRenderText.get())
 			.setDefaultValue(true)
 			.setSaveConsumer(shouldRenderText::set)
-			.setTooltip(Component.literal("Enabling will show the distance beside the Item Frame markers."))
+			.setTooltip(Component.literal("Shows the distance to each Item Frame beside its marker. Only has an effect when markers are enabled."))
 			.build());
 
 		general.addEntry(eb.startFloatField(Component.literal("Marker Scale Factor"), renderScaleFactor.get().floatValue())
@@ -37,13 +37,14 @@ public class NeoForgeConfigScreen {
 				.setMin(0.25f)
 				.setMax(4.0f)
 				.setSaveConsumer(value -> renderScaleFactor.set(value.doubleValue()))
-				.setTooltip(Component.literal("Scales all markers to (almost) any size you want."))
+				.setTooltip(Component.literal("Scales all markers to suit your preference."))
 			.build());
 
 		general.addEntry(eb.startColorField(Component.literal("Item Frame Marker Color"), NeoForgeConfigModel.parseColor(itemFrameColor.get()))
 				.setAlphaMode(true)
 				.setDefaultValue(0xFFFF3030)
 				.setSaveConsumer(argb -> itemFrameColor.set(toHex(argb)))
+				.setTooltip(Component.literal("Defines the color of the markers when enabled."))
 				.build());
 
 		// oddly enough you only need to save one field to save all of them

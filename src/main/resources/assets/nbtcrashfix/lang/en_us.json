@@ -1,16 +1,17 @@
 {
   "text.config.nbtcrashfix-config.title": "NBTCrashFix",
   "text.config.nbtcrashfix-config.option.isCrashFixEnabled": "Toggle Crash Fix",
-  "text.config.nbtcrashfix-config.option.isCrashFixEnabled.tooltip": "Disabling will turn off protections from NBT-based crashes.",
+  "text.config.nbtcrashfix-config.option.isCrashFixEnabled.tooltip": "Enables protection from malformed packets. Disabling restores vanilla behavior.",
 
   "text.config.nbtcrashfix-config.option.isItemFrameMarkerEnabled": "Toggle Item Frame Markers",
-  "text.config.nbtcrashfix-config.option.isItemFrameMarkerEnabled.tooltip": "Enabling will mark every visible Item Frame in a solid color on your HUD.",
+  "text.config.nbtcrashfix-config.option.isItemFrameMarkerEnabled.tooltip": "Enabling will draw solid-colored markers to your HUD on every rendered Item Frame.",
 
   "text.config.nbtcrashfix-config.option.shouldRenderText": "Toggle Marker Text Rendering",
-  "text.config.nbtcrashfix-config.option.shouldRenderText.tooltip": "Enabling will show the distance beside the Item Frame markers.",
+  "text.config.nbtcrashfix-config.option.shouldRenderText.tooltip": "Shows the distance to each Item Frame beside its marker. Only has an effect when markers are enabled.",
 
   "text.config.nbtcrashfix-config.option.renderScaleFactor": "Marker Scale Factor",
-  "text.config.nbtcrashfix-config.option.renderScaleFactor.tooltip": "Scales all markers to (almost) any size you want.",
+  "text.config.nbtcrashfix-config.option.renderScaleFactor.tooltip": "Scales all markers to suit your preference.",
 
-  "text.config.nbtcrashfix-config.option.itemFrameColor": "Item Frame Marker Color"
+  "text.config.nbtcrashfix-config.option.itemFrameColor": "Item Frame Marker Color",
+  "text.config.nbtcrashfix-config.option.itemFrameColor.tooltip": "Defines the color of the markers."
 }
