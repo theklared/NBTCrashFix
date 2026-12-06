@@ -50,6 +50,6 @@ Item Frames are the secondary method of forcing consumption of these packets, th
 
 ## Contact
 
-Found a buf, want a feature, or need a version that isn't supported yet? You can contact me here:
+Found a bug, want a feature, or need a version that isn't supported yet? You can contact me here:
 - **GitHub:** [open an issue/feature request](https://github.com/theklared/NBTCrashFix/issues/new/choose)
 - **Discord:** DM me, [@the.klared](https://discord.com/users/1409908278221340764)
