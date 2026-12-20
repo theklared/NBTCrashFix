@@ -19,6 +19,7 @@ public class NBTCrashFixFabric implements ClientModInitializer {
     private static void sync() {
         ModSettings.set(new Settings(
             CONFIG.isCrashFixEnabled(),
+            CONFIG.shouldDisplayLogInChat(),
             CONFIG.isItemFrameMarkerEnabled(),
             CONFIG.shouldRenderText(),
             CONFIG.itemFrameColor().argb(),

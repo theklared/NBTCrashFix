@@ -20,6 +20,12 @@ public class NeoForgeConfigScreen {
 				.setTooltip(Component.literal("Enables protection from malformed packets. Disabling restores vanilla behavior."))
 				.build());
 
+		general.addEntry(eb.startBooleanToggle(Component.literal("Toggle Logging to Chat"), shouldDisplayLogInChat.get())
+			.setDefaultValue(true)
+			.setSaveConsumer(shouldDisplayLogInChat::set)
+			.setTooltip(Component.literal("Enables logging the crash to your client-side chat. Disabling still writes your logs."))
+			.build());
+
 		general.addEntry(eb.startBooleanToggle(Component.literal("Toggle Item Frame Markers"), isItemFrameMarkerEnabled.get())
 			.setDefaultValue(false)
 			.setSaveConsumer(isItemFrameMarkerEnabled::set)

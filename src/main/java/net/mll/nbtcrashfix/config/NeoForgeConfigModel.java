@@ -4,6 +4,7 @@ import net.neoforged.neoforge.common.ModConfigSpec;
 
 public class NeoForgeConfigModel {
 	public static final ModConfigSpec.BooleanValue isCrashFixEnabled;
+	public static final ModConfigSpec.BooleanValue shouldDisplayLogInChat;
 	public static final ModConfigSpec.BooleanValue isItemFrameMarkerEnabled;
 	public static final ModConfigSpec.BooleanValue shouldRenderText;
 	public static final ModConfigSpec.ConfigValue<String> itemFrameColor;
@@ -13,6 +14,7 @@ public class NeoForgeConfigModel {
 	static {
 		ModConfigSpec.Builder builder = new ModConfigSpec.Builder();
 		isCrashFixEnabled = builder.define("isCrashFixEnabled", true);
+		shouldDisplayLogInChat = builder.define("shouldDisplayLogInChat", true);
 		isItemFrameMarkerEnabled = builder.define("isItemFrameMarkerEnabled", false);
 		shouldRenderText = builder.define("shouldRenderText", true);
 		itemFrameColor = builder.define("itemFrameColor", "#FFFF3030", NeoForgeConfigModel::isValidColor);

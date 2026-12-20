@@ -3,6 +3,9 @@
   "text.config.nbtcrashfix-config.option.isCrashFixEnabled": "Toggle Crash Fix",
   "text.config.nbtcrashfix-config.option.isCrashFixEnabled.tooltip": "Enables protection from malformed packets. Disabling restores vanilla behavior.",
 
+  "text.config.nbtcrashfix-config.option.shouldDisplayLogInChat": "Toggle Logging to Chat",
+  "text.config.nbtcrashfix-config.option.shouldDisplayLogInChat.tooltip": "Enables logging the crash to your client-side chat. Disabling still writes your logs.",
+
   "text.config.nbtcrashfix-config.option.isItemFrameMarkerEnabled": "Toggle Item Frame Markers",
   "text.config.nbtcrashfix-config.option.isItemFrameMarkerEnabled.tooltip": "Enabling will draw solid-colored markers to your HUD on every rendered Item Frame.",
 

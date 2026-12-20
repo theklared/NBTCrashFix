@@ -28,6 +28,7 @@ public class NBTCrashFixNeoForge {
         if (event.getConfig().getSpec() == SPEC)
             ModSettings.set(new Settings(
                 isCrashFixEnabled.get(),
+                shouldDisplayLogInChat.get(),
                 isItemFrameMarkerEnabled.get(),
                 shouldRenderText.get(),
                 parseColor(itemFrameColor.get()),

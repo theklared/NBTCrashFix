@@ -10,6 +10,7 @@ import static net.mll.nbtcrashfix.NBTCrashFixFabric.MOD_ID;
 @Config(name = "nbtcrashfix-config", wrapperName = "NBTCrashFixConfig")
 public class FabricConfigModel {
 	public boolean isCrashFixEnabled = true;
+	public boolean shouldDisplayLogInChat = true;
 	public boolean isItemFrameMarkerEnabled = false;
 	public boolean shouldRenderText = true;
 	public Color itemFrameColor = Color.ofArgb(0xFFFF3030);

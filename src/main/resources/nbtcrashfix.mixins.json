@@ -3,8 +3,8 @@
   "package": "net.mll.nbtcrashfix.mixin",
   "compatibilityLevel": "${java}",
   "mixins": [
-    "ConnectionExceptionMixin",
-    "ItemFrameMarkerMixin"
+    "ItemFrameMarkerMixin",
+    "PacketDecoderMixin"
   ],
   "injectors": {
     "defaultRequire": 1
