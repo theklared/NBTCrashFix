@@ -58,7 +58,7 @@ The listed dependencies require the version beside it or higher. Install only th
 - [owo-lib](https://modrinth.com/mod/owo-lib/versions?c=release&l=fabric), 0.13.0.
 
 ### NeoForge
-- [NeoForge(https://neoforged.net/), v21.11.48.
+- [NeoForge](https://neoforged.net/), v21.11.48.
 
 ## Contact
 
