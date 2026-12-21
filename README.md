@@ -27,7 +27,7 @@ NBTCrashFix supports **Fabric** and **NeoForge**. Other loaders aren't planned, 
 ## Configuration
 
 Settings are available in the configuration screen:
-- Fabric requires [ModMenu](https://modrinth.com/mod/modmenu) for this functionality.
+- Fabric requires [ModMenu](https://modrinth.com/mod/modmenu/versions?c=release&l=fabric) for this functionality.
 - NeoForge can be configured in it's built-in configuration menu.
 
 ### Crash Protection
@@ -47,6 +47,18 @@ Item Frames are the secondary method of forcing consumption of these packets, th
 | Toggle Marker Text Rendering | Shows the distance to each Item Frame beside its marker. Only has an effect when markers are enabled. | True |
 | Marker Scale Factor | Scales all markers to suit your preference. | 1.0 (min: 0.25, max: 4.0) |
 | Item Frame Marker Color | Defines the color of the markers. | Red (#FF3030) |
+
+## Dependencies
+
+The listed dependencies require the version beside it or higher. Install only the dependencies for your desired mod loader.
+
+### Fabric
+- [Fabric Loader](https://fabricmc.net/use/installer), v0.20.1.
+- [Fabric API](https://modrinth.com/mod/fabric-api/versions?c=release), v0.141.6.
+- [owo-lib](https://modrinth.com/mod/owo-lib/versions?c=release&l=fabric), 0.13.0.
+
+### NeoForge
+- [NeoForge(https://neoforged.net/), v21.11.48.
 
 ## Contact
 
