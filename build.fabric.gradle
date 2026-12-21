@@ -108,6 +108,10 @@ tasks.named('processResources') {
     register(props, 'authors', 'mod.authors')
     register(props, 'description', 'mod.description')
     register(props, 'source', 'mod.source')
+    register(props, 'fabric_loader', 'deps.fabric_loader')
+    register(props, 'fabric_api', 'deps.fabric_api')
+    register(props, 'owo_version', 'deps.owo_version')
+    register(props, 'modmenu_version', 'deps.modmenu_version')
 
     filesMatching('fabric.mod.json') { expand(props) }
 

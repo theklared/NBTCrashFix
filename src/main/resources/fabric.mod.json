@@ -21,7 +21,12 @@
   ],
   "accessWidener": "nbtcrashfix.ct",
   "depends": {
-    "fabricloader": ">=0.17",
-    "minecraft": "${minecraft}"
+    "fabricloader": ">=${fabric_loader}",
+    "minecraft": "${minecraft}",
+    "fabric-api": ">=${fabric_api}",
+    "owo": ">=${owo_version}"
+  },
+  "suggests": {
+    "modmenu": ">=${modmenu_version}"
   }
 }
