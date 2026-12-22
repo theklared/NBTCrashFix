@@ -23,10 +23,10 @@
   "depends": {
     "fabricloader": ">=${fabric_loader}",
     "minecraft": "${minecraft}",
-    "fabric-api": ">=${fabric_api}",
-    "owo": ">=${owo_version}"
+    "fabric-api": "${fabric_api_range}",
+    "owo": "${owo_range}"
   },
   "suggests": {
-    "modmenu": ">=${modmenu_version}"
+    "modmenu": "${modmenu_version}"
   }
 }

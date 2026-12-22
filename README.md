@@ -21,6 +21,7 @@ NBTCrashFix supports both **Fabric** and **NeoForge** (should cover most users).
 
 **Supported game versions:**
 - 1.21.11
+- 1.21.10
 
 > *More versions are in development. You can request a specific one in [#contact](#contact)!*
 
@@ -28,7 +29,7 @@ NBTCrashFix supports both **Fabric** and **NeoForge** (should cover most users).
 
 Settings are available in the configuration screen:
 - Fabric requires [ModMenu](https://modrinth.com/mod/modmenu/versions?c=release&l=fabric) for this functionality.
-- NeoForge can be configured in it's built-in configuration menu.
+- NeoForge can be configured in its built-in configuration menu.
 
 ### Crash Protection
 
@@ -50,16 +51,14 @@ Item Frames are the secondary method of forcing consumption of these packets, th
 
 ## Dependencies
 
-The listed dependencies require the version beside it or higher. Install only the dependencies for your desired mod loader.
-
 ### Fabric
-- [Fabric Loader](https://fabricmc.net/use/installer), v0.20.1.
-- [Fabric API](https://modrinth.com/mod/fabric-api/versions?c=release), v0.141.6.
-- [owo-lib](https://modrinth.com/mod/owo-lib/versions?c=release&l=fabric), v0.13.0.
-- (optional) [ModMenu](https://modrinth.com/mod/modmenu/versions?c=release&l=fabric), v17.0.1.
+- [Fabric Loader](https://fabricmc.net/use/installer)
+- [Fabric API](https://modrinth.com/mod/fabric-api/versions?c=release)
+- [owo-lib](https://modrinth.com/mod/owo-lib/versions?c=release&l=fabric)
+- (optional) [ModMenu](https://modrinth.com/mod/modmenu/versions?c=release&l=fabric)
 
 ### NeoForge
-- [NeoForge](https://neoforged.net/), v21.11.48.
+- [NeoForge](https://neoforged.net/)
 
 ## Contact
 

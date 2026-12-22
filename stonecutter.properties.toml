@@ -10,18 +10,39 @@ mod.source = "https://github.com/theklared/NBTCrashFix"
 deps.fabric_loader = "0.20.1"
 loomx.loom_version = "1.20.0-alpha.35"
 
+# https://modrinth.com/mod/fabric-api/versions?c=release
+# https://modrinth.com/mod/owo-lib/versions?c=release
+# https://modrinth.com/mod/modmenu/versions?c=release
+# https://neoforged.net/
+
 ["1.21.11"]
-# List of releases to be marked compatible on Modrinth/Curseforge
 mod.mc_releases = ["1.21.11"]
 
 [fabric."1.21.11"]
-# Mod compatibility range in fabric.mod.json/neoforge.mods.toml
 mod.mc_compat = "1.21.11"
+mod.fabric_api_range = ">=0.141.6"
+mod.owo_range = ">=0.13.0"
+
 deps.fabric_api = "0.141.6+1.21.11"
 deps.owo_version = "0.13.0+1.21.11"
 deps.modmenu_version = "17.0.1"
 
 [neoforge."1.21.11"]
-# Mod compatibility range in fabric.mod.json/neoforge.mods.toml
 mod.mc_compat = "[1.21.11]"
 deps.neo_loader = "21.11.48"
+
+["1.21.10"]
+mod.mc_releases = ["1.21.10"]
+
+[fabric."1.21.10"]
+mod.mc_compat = "1.21.10"
+mod.fabric_api_range = ">=0.138.4"
+mod.owo_range = ">=0.12.24"
+
+deps.fabric_api = "0.138.4+1.21.10"
+deps.owo_version = "0.12.24+1.21.9"
+deps.modmenu_version = "16.0.1"
+
+[neoforge."1.21.10"]
+mod.mc_compat = "[1.21.10]"
+deps.neo_loader = "21.10.64"

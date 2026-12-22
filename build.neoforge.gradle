@@ -24,6 +24,9 @@ repositories {
 
 dependencies {
     implementation "me.shedaniel.cloth:cloth-config-neoforge:21.11.152"
+
+    // Required for <1.21.11
+    compileOnly 'org.jspecify:jspecify:1.0.0'
 }
 
 neoForge {

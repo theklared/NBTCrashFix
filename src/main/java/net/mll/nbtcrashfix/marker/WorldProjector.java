@@ -38,9 +38,17 @@ public class WorldProjector {
 		double fov = Math.toRadians(mc.options.fov().get());
 		return new WorldProjector(
 			cam.position(),
+
+			//? if >=1.21.11 {
 			cam.forwardVector(),
 			cam.upVector(),
 			cam.leftVector(),
+			//?} else {
+			/*cam.getLookVector(),
+			cam.getUpVector(),
+			cam.getLeftVector(),
+			*///?}
+
 			width,
 			height,
 			(height / 2.0) / Math.tan(fov / 2.0)

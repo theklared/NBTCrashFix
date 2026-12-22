@@ -62,6 +62,9 @@ dependencies {
     // Applies Mojang Mappings on obfuscated versions
     loomx.applyMojangMappings()
 
+    // Required for <1.21.11
+    compileOnly 'org.jspecify:jspecify:1.0.0'
+
     // Use `mod{dependency type}` even on 26.1+ - loom-back-compat converts them
     modImplementation "net.fabricmc:fabric-loader:${sc.properties.get('deps.fabric_loader')}"
     fapi 'fabric-lifecycle-events-v1', 'fabric-resource-loader-v0', 'fabric-content-registries-v0', 'fabric-registry-sync-v0'
@@ -101,18 +104,20 @@ tasks.named('processResources') {
     }
 
     def props = [:]
-    register(props, 'id', 'mod.id')
-    register(props, 'name', 'mod.name')
-    register(props, 'version', 'mod.version')
-    register(props, 'minecraft', 'mod.mc_compat')
-    register(props, 'authors', 'mod.authors')
-    register(props, 'description', 'mod.description')
-    register(props, 'source', 'mod.source')
-    register(props, 'fabric_loader', 'deps.fabric_loader')
-    register(props, 'fabric_api', 'deps.fabric_api')
-    register(props, 'owo_version', 'deps.owo_version')
-    register(props, 'modmenu_version', 'deps.modmenu_version')
+    [
+        id: 'mod.id',
+        name: 'mod.name',
+        version: 'mod.version',
+        authors: 'mod.authors',
+        description: 'mod.description',
+        source: 'mod.source',
 
+        minecraft: 'mod.mc_compat',
+        fabric_loader: 'deps.fabric_loader',
+        fabric_api_range: 'mod.fabric_api_range',
+        owo_range: 'mod.owo_range',
+        modmenu_version: 'deps.modmenu_version',
+    ].each { key, prop -> register(props, key, prop)}
     filesMatching('fabric.mod.json') { expand(props) }
 
     def mixinJava = "JAVA_${requiredJava.majorVersion}"
