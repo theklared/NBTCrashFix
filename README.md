@@ -2,7 +2,7 @@
 
 ## NBTCrashFix!
 
-NBTCrashFix is a simple client-side mod for Minecraft that prevents malformed or oversized network packets from disconnecting you from a server. 
+NBTCrashFix is a simple client-side mod for Minecraft that prevents malformed or oversized network packets from disconnecting you from a server. Specifically made for Hypixel Housing, as there's a lot of exploiters nowadays. Works anywhere though!
 
 ### What it does
 
@@ -17,7 +17,7 @@ NBTCrashFix catches these failures inside the packet decoder, where each frame c
 
 ### Support
 
-NBTCrashFix supports **Fabric** and **NeoForge**. Other loaders aren't planned, since the priority is covering a wider range of game versions.
+NBTCrashFix supports both **Fabric** and **NeoForge** (should cover most users).
 
 **Supported game versions:**
 - 1.21.11
@@ -55,7 +55,8 @@ The listed dependencies require the version beside it or higher. Install only th
 ### Fabric
 - [Fabric Loader](https://fabricmc.net/use/installer), v0.20.1.
 - [Fabric API](https://modrinth.com/mod/fabric-api/versions?c=release), v0.141.6.
-- [owo-lib](https://modrinth.com/mod/owo-lib/versions?c=release&l=fabric), 0.13.0.
+- [owo-lib](https://modrinth.com/mod/owo-lib/versions?c=release&l=fabric), v0.13.0.
+- (optional) [ModMenu](https://modrinth.com/mod/modmenu/versions?c=release&l=fabric), v17.0.1.
 
 ### NeoForge
 - [NeoForge](https://neoforged.net/), v21.11.48.
