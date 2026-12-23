@@ -74,13 +74,17 @@ tasks.named('processResources') {
     }
 
     def props = [:]
-    register(props, 'id', 'mod.id')
-    register(props, 'name', 'mod.name')
-    register(props, 'version', 'mod.version')
-    register(props, 'minecraft', 'mod.mc_compat')
-    register(props, 'authors', 'mod.authors')
-    register(props, 'description', 'mod.description')
-    register(props, 'source', 'mod.source')
+    [
+        id: 'mod.id',
+        name: 'mod.name',
+        version: 'mod.version',
+        authors: 'mod.authors',
+        description: 'mod.description',
+        source: 'mod.source',
+
+        minecraft: 'mod.mc_compat',
+        cloth_config_range: 'mod.cloth_config_range'
+    ].each { key, prop -> register(props, key, prop)}
 
     filesMatching('META-INF/neoforge.mods.toml') { expand(props) }
 

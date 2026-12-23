@@ -29,6 +29,7 @@ deps.modmenu_version = "17.0.1"
 
 [neoforge."1.21.11"]
 mod.mc_compat = "[1.21.11]"
+mod.cloth_config_range = ">=21.11.169"
 deps.neo_loader = "21.11.48"
 
 ["1.21.10"]
@@ -45,4 +46,5 @@ deps.modmenu_version = "16.0.1"
 
 [neoforge."1.21.10"]
 mod.mc_compat = "[1.21.9,1.21.10]"
+mod.cloth_config_range = ">=20.0.168"
 deps.neo_loader = "21.9.15-beta"
