@@ -41,7 +41,6 @@ public class Logger {
 					pos = null;
 				}
 
-				// cooking up some genuine bullshit
 				warn(buildReportString(entityId, packetId, name, uuid, type, pos, cause));
 				if (mc.player != null && ModSettings.get().shouldDisplayLogInChat())
 					mc.player.displayClientMessage(buildReportComponent(entityId, packetId, name, uuid, type, pos, cause), false);
