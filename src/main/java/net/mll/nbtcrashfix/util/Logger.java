@@ -43,7 +43,7 @@ public class Logger {
 
 				warn(buildReportString(entityId, packetId, name, uuid, type, pos, cause));
 				if (mc.player != null && ModSettings.get().shouldDisplayLogInChat())
-					mc.player.displayClientMessage(buildReportComponent(entityId, packetId, name, uuid, type, pos, cause), false);
+					mc.player.displayClientMessage(buildReportComponent(name, uuid, type, pos, cause), false);
 			} catch (Exception ex) {
 				LOGGER.error("[nbtcrashfix] {}", ex.getMessage(), ex);
 			}
@@ -80,14 +80,12 @@ public class Logger {
 		return builder.toString();
 	}
 
-	private static Component buildReportComponent(int entityId, int packetId, String name, String uuid, EntityType<?> type, Vec3 pos, String cause) {
-		MutableComponent comp = Component.literal("[nbtcrashfix] ").withStyle(ChatFormatting.RED)
+	private static Component buildReportComponent(String name, String uuid, EntityType<?> type, Vec3 pos, String cause) {
+		MutableComponent comp = Component.literal("[NCF] ").withStyle(ChatFormatting.RED)
 			.append(Component.literal("Dropped malformed packet ").withStyle(ChatFormatting.WHITE));
 
-		if (type == null) {
-			comp.append(Component.literal("for ").withStyle(ChatFormatting.WHITE));
-			comp.append(Component.literal("unknown entity (id=" + entityId + ", packetId=" + packetId + ")").withStyle(ChatFormatting.GRAY));
-		}
+		if (type == null)
+			comp.append(Component.literal("for an unknown entity").withStyle(ChatFormatting.WHITE));
 		else if (type == EntityType.ITEM_FRAME || type == EntityType.ITEM) {
 			String typeId = BuiltInRegistries.ENTITY_TYPE.getKey(type).toString();
 			String posString = String.format(" at %.1f %.1f %.1f", pos.x(), pos.y(), pos.x());
@@ -107,12 +105,14 @@ public class Logger {
 					.withClickEvent(new ClickEvent.CopyToClipboard(uuid))
 					.withHoverEvent(new HoverEvent.ShowText(Component.literal("Click to copy UUID"))));
 			}
-
 			comp.append(nameComp);
 		}
 
+		// 120 looks fine on what I use (75% text scale, max width), so fuck it
 		String shortCause = cause.length() > 120 ? cause.substring(0, 120) + "..." : cause;
-		comp.append(Component.literal(" cause=\"" + shortCause + "\"").withStyle(ChatFormatting.WHITE));
+		comp.append(Component.literal(", cause: \"").withStyle(ChatFormatting.WHITE));
+		comp.append(Component.literal(shortCause).withStyle(ChatFormatting.GRAY));
+		comp.append(Component.literal("\"").withStyle(ChatFormatting.WHITE));
 		return comp;
 	}
 }
