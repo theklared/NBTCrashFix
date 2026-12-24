@@ -94,16 +94,26 @@ public class Logger {
 				.withStyle(style -> style
 					.withColor(ChatFormatting.WHITE)
 					.withBold(true)
+					//?if >1.21.4 {
 					.withClickEvent(new ClickEvent.RunCommand("/tp " + posString))
 					.withHoverEvent(new HoverEvent.ShowText(Component.literal("Click to TP"))));
+					//?} else {
+					/*.withClickEvent(new ClickEvent(ClickEvent.Action.RUN_COMMAND, "/tp " + posString))
+					.withHoverEvent(new HoverEvent(HoverEvent.Action.SHOW_TEXT, Component.literal("Click to TP"))));
+					*///?}
 			comp.append(itemComp);
 		} else {
 			comp.append(Component.literal("from").withStyle(ChatFormatting.WHITE));
 			MutableComponent nameComp = Component.literal(name).withStyle(ChatFormatting.WHITE, ChatFormatting.BOLD);
 			if (uuid != null) {
 				nameComp.withStyle(style -> style
+					//?if >1.21.4 {
 					.withClickEvent(new ClickEvent.CopyToClipboard(uuid))
 					.withHoverEvent(new HoverEvent.ShowText(Component.literal("Click to copy UUID"))));
+					//?} else {
+					/*.withClickEvent(new ClickEvent(ClickEvent.Action.COPY_TO_CLIPBOARD, uuid))
+					.withHoverEvent(new HoverEvent(HoverEvent.Action.SHOW_TEXT, Component.literal("Click to copy UUID"))));
+					*///?}
 			}
 			comp.append(nameComp);
 		}
