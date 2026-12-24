@@ -33,18 +33,18 @@ mod.cloth_config_range = ">=21.11.169"
 deps.neo_loader = "21.11.48"
 
 ["1.21.10"]
-mod.mc_releases = ["1.21.10", "1.21.9"]
+mod.mc_releases = ["1.21.10", "1.21.9", "1.21.8"]
 
 [fabric."1.21.10"]
-mod.mc_compat = ">=1.21.9 <=1.21.10"
-mod.fabric_api_range = ">=0.134.1"
-mod.owo_range = ">=0.12.24"
+mod.mc_compat = ">=1.21.8 <=1.21.10"
+mod.fabric_api_range = ">=0.136.1"
+mod.owo_range = ">=0.12.23"
 
 deps.fabric_api = "0.138.4+1.21.10"
 deps.owo_version = "0.12.24+1.21.9"
-deps.modmenu_version = "16.0.1"
+deps.modmenu_version = "15.0.2"
 
 [neoforge."1.21.10"]
-mod.mc_compat = "[1.21.9,1.21.10]"
-mod.cloth_config_range = ">=20.0.168"
-deps.neo_loader = "21.9.15-beta"
+mod.mc_compat = "[1.21.8,1.21.10]"
+mod.cloth_config_range = ">=19.0.167"
+deps.neo_loader = "21.8.57"

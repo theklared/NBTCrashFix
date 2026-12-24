@@ -7,6 +7,7 @@ import net.minecraft.client.gui.Gui;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.decoration.ItemFrame;
+import net.minecraft.world.phys.Vec3;
 import net.mll.nbtcrashfix.config.ModSettings;
 import net.mll.nbtcrashfix.marker.MarkerStyle;
 import net.mll.nbtcrashfix.marker.ScreenPoint;
@@ -35,7 +36,9 @@ public class ItemFrameMarkerMixin {
 			if (!(entity instanceof ItemFrame frame))
 				continue;
 
-			ScreenPoint point = projector.project(frame.position());
+			// <1.21.9 doesn't have frame.position()
+			Vec3 position = new Vec3(frame.getX(), frame.getY(), frame.getZ());
+			ScreenPoint point = projector.project(position);
 			if (point == null)
 				continue;
 
