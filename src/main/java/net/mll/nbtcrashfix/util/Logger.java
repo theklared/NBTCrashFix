@@ -103,7 +103,7 @@ public class Logger {
 					*///?}
 			comp.append(itemComp);
 		} else {
-			comp.append(Component.literal("from").withStyle(ChatFormatting.WHITE));
+			comp.append(Component.literal("from ").withStyle(ChatFormatting.WHITE));
 			MutableComponent nameComp = Component.literal(name).withStyle(ChatFormatting.WHITE, ChatFormatting.BOLD);
 			if (uuid != null) {
 				nameComp.withStyle(style -> style
