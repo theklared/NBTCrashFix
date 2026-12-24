@@ -29,7 +29,7 @@ NBTCrashFix supports both **Fabric** and **NeoForge** (should cover most users).
 - 1.21.5
 - 1.21.4
 
-> *More versions are in development. You can request a specific one in [#contact](#contact)!*
+> More versions are in development!
 
 ## Configuration
 
@@ -69,6 +69,6 @@ Item Frames are the secondary method of forcing consumption of these packets, th
 
 ## Contact
 
-Found a bug, want a feature, or need a version that isn't supported yet? You can contact me here:
+Found a bug, want a feature, or have general feedback? You can contact me here:
 - **GitHub:** [open an issue/feature request](https://github.com/theklared/NBTCrashFix/issues/new/choose)
 - **Discord:** DM me, [@the.klared](https://discord.com/users/1409908278221340764)
