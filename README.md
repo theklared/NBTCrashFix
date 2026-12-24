@@ -61,6 +61,7 @@ Item Frames are the secondary method of forcing consumption of these packets, th
 
 ### NeoForge
 - [NeoForge](https://neoforged.net/)
+> NOTE FOR 1.21.9: NeoForge v21.9.16-beta generally does not work. It's recommended to use a different version.
 
 ## Contact
 
