@@ -68,13 +68,25 @@ public class ItemFrameMarkerMixin {
 
 	@Unique
 	private static void drawDistanceLabel(GuiGraphics g, Font font, ScreenPoint point, int markerHalf, float scale, int distance, int color, float labelGap) {
+		float x = point.x() + markerHalf + labelGap * scale;
+		float y = point.y() - font.lineHeight * scale / 2;
+
+		//? if >1.21.5 {
 		g.pose().pushMatrix();
-		g.pose().translate(
-			point.x() + markerHalf + labelGap * scale,
-			point.y() - font.lineHeight * scale / 2
-		);
+		g.pose().translate(x, y);
 		g.pose().scale(scale, scale);
+		//?} else {
+		/*g.pose().pushPose();
+		g.pose().translate(x, y, 0);
+		g.pose().scale(scale, scale, 1);
+		*///?}
+
 		g.drawString(font, distance + "m", 0, 0, color, true);
+
+		//? if >1.21.5 {
 		g.pose().popMatrix();
+		//? else {
+		/*g.pose().popPose();
+		*///?}
 	}
 }

@@ -26,6 +26,7 @@ NBTCrashFix supports both **Fabric** and **NeoForge** (should cover most users).
 - 1.21.8
 - 1.21.7
 - 1.21.6
+- 1.21.5
 
 > *More versions are in development. You can request a specific one in [#contact](#contact)!*
 
