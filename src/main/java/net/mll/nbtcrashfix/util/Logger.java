@@ -80,7 +80,7 @@ public class Logger {
 		}
 
 		if (pos != null)
-			builder.append(String.format(" at %.1f %.1f %.1f", pos.x(), pos.y(), pos.x()));
+			builder.append(String.format(" at %.1f %.1f %.1f", pos.x(), pos.y(), pos.z()));
 		builder.append(" cause=").append(cause);
 		return builder.toString();
 	}
