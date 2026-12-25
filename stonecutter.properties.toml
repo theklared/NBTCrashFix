@@ -28,7 +28,7 @@ deps.owo_version = "0.13.1+26.1"
 deps.modmenu_version = "18.0.2"
 
 [neoforge."26.1"]
-mod.mc_compat = "26.1"
+mod.mc_compat = "[26.1]"
 mod.cloth_config_range = ">=26.1.170"
 deps.neo_loader = "26.1.0.19-beta"
 
