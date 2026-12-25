@@ -88,9 +88,9 @@ public class Logger {
 			comp.append(Component.literal("for an unknown entity").withStyle(ChatFormatting.WHITE));
 		else if (type == EntityType.ITEM_FRAME || type == EntityType.ITEM) {
 			String typeId = BuiltInRegistries.ENTITY_TYPE.getKey(type).toString();
-			String posString = String.format(" at %.1f %.1f %.1f", pos.x(), pos.y(), pos.x());
+			String posString = String.format(" at %.1f %.1f %.1f", pos.x(), pos.y(), pos.z());
 			comp.append(Component.literal("for ").withStyle(ChatFormatting.WHITE));
-			MutableComponent itemComp = Component.literal(typeId + " at " + posString)
+			MutableComponent itemComp = Component.literal(typeId + posString)
 				.withStyle(style -> style
 					.withColor(ChatFormatting.WHITE)
 					.withBold(true)
