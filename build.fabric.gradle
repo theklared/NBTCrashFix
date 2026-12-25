@@ -18,6 +18,13 @@ def requiredJava =
 def compatibleVersions = (sc.properties.rawOrNull('mod', 'mc_releases')?.asList() ?: [])
     .collect { it.toString() }
 
+// Written by Claude, no fucking clue if this is standard
+sc {
+    replacements.string(sc.eval(sc.current.version, ">=26.1")) {
+        replace('classTweaker v2 named', 'classTweaker v2 official')
+    }
+}
+
 loom {
     fabricModJsonPath = rootProject.file('src/main/resources/fabric.mod.json') // Useful for interface injection
     accessWidenerPath = sc.process(
@@ -35,6 +42,9 @@ loom {
         runDirectory = rootProject.file('run') // Shares the run directory between versions
         jvmArguments.add('-Dmixin.debug.export=true') // Exports transformed classes for debugging
     }
+
+    // Fixes the stupid Fabric API injection thing on >=26.1
+    enableTransitiveAccessWideners = false
 }
 
 repositories {

@@ -4,7 +4,13 @@ import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.Gui;
+
+//?if >=26.1 {
+/*import net.minecraft.client.gui.GuiGraphicsExtractor;
+*///?} else {
 import net.minecraft.client.gui.GuiGraphics;
+//?}
+
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.decoration.ItemFrame;
 import net.minecraft.world.phys.Vec3;
@@ -20,8 +26,13 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(Gui.class)
 public class ItemFrameMarkerMixin {
+	//?if >=26.1 {
+	/*@Inject(method = "extractRenderState", at = @At("TAIL"))
+	private void NCF$markers(GuiGraphicsExtractor g, DeltaTracker deltaTracker, CallbackInfo ci) {
+	*///?} else {
 	@Inject(method = "render", at = @At("TAIL"))
 	private void NCF$markers(GuiGraphics g, DeltaTracker delta, CallbackInfo ci) {
+	//?}
 		if (!ModSettings.get().isItemFrameMarkerEnabled())
 			return;
 
@@ -66,8 +77,13 @@ public class ItemFrameMarkerMixin {
 		}
 	}
 
+
 	@Unique
+	//?if >=26.1 {
+	/*private static void drawDistanceLabel(GuiGraphicsExtractor g, Font font, ScreenPoint point, int markerHalf, float scale, int distance, int color, float labelGap) {
+	*///?} else {
 	private static void drawDistanceLabel(GuiGraphics g, Font font, ScreenPoint point, int markerHalf, float scale, int distance, int color, float labelGap) {
+	//?}
 		float x = point.x() + markerHalf + labelGap * scale;
 		float y = point.y() - font.lineHeight * scale / 2;
 
@@ -81,7 +97,11 @@ public class ItemFrameMarkerMixin {
 		g.pose().scale(scale, scale, 1);
 		*///?}
 
+		//?if >=26.1 {
+		/*g.text(font, distance + "m", 0, 0, color, true);
+		*///?} else {
 		g.drawString(font, distance + "m", 0, 0, color, true);
+		//?}
 
 		//? if >1.21.5 {
 		g.pose().popMatrix();

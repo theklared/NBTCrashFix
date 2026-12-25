@@ -15,6 +15,23 @@ loomx.loom_version = "1.20.0-alpha.35"
 # https://modrinth.com/mod/modmenu/versions?c=release
 # https://neoforged.net/
 
+["26.1"]
+mod.mc_releases = ["26.1"]
+
+[fabric."26.1"]
+mod.mc_compat = "26.1"
+mod.fabric_api_range = ">=0.155.5"
+mod.owo_range = ">=0.13.1"
+
+deps.fabric_api = "0.155.5+26.1.2"
+deps.owo_version = "0.13.1+26.1"
+deps.modmenu_version = "18.0.2"
+
+[neoforge."26.1"]
+mod.mc_compat = "26.1"
+mod.cloth_config_range = ">=26.1.170"
+deps.neo_loader = "26.1.0.19-beta"
+
 ["1.21.11"]
 mod.mc_releases = ["1.21.11"]
 

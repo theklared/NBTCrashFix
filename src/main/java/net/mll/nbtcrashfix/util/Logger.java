@@ -42,8 +42,13 @@ public class Logger {
 				}
 
 				warn(buildReportString(entityId, packetId, name, uuid, type, pos, cause));
-				if (mc.player != null && ModSettings.get().shouldDisplayLogInChat())
+				if (mc.player != null && ModSettings.get().shouldDisplayLogInChat()) {
+					//?if >=26.1 {
+					/*mc.getChatListener().handleSystemMessage(buildReportComponent(name, uuid, type, pos, cause), false);
+					*///?} else {
 					mc.player.displayClientMessage(buildReportComponent(name, uuid, type, pos, cause), false);
+					//?}
+				}
 			} catch (Exception ex) {
 				LOGGER.error("[nbtcrashfix] {}", ex.getMessage(), ex);
 			}
