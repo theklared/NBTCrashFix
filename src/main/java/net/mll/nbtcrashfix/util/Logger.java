@@ -8,7 +8,12 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.HoverEvent;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.world.entity.Entity;
+
+//?if >=26.2 {
+/*import net.minecraft.world.entity.EntityTypes;
+*///?}
 import net.minecraft.world.entity.EntityType;
+
 import net.minecraft.world.phys.Vec3;
 import net.mll.nbtcrashfix.config.ModSettings;
 import org.slf4j.LoggerFactory;
@@ -43,7 +48,9 @@ public class Logger {
 
 				warn(buildReportString(entityId, packetId, name, uuid, type, pos, cause));
 				if (mc.player != null && ModSettings.get().shouldDisplayLogInChat()) {
-					//?if >=26.1 {
+					//? if >=26.2 {
+					/*mc.gui.chatListener().handleSystemMessage(buildReportComponent(name, uuid, type, pos, cause), false);
+					*///?} elif >=26.1 {
 					/*mc.getChatListener().handleSystemMessage(buildReportComponent(name, uuid, type, pos, cause), false);
 					*///?} else {
 					mc.player.displayClientMessage(buildReportComponent(name, uuid, type, pos, cause), false);
@@ -70,7 +77,7 @@ public class Logger {
 			builder.append("for unknown entity (id=").append(entityId).append(", packet=").append(packetId).append(")");
 		else {
 			String typeId = BuiltInRegistries.ENTITY_TYPE.getKey(type).toString();
-			if (type == EntityType.ITEM_FRAME || type == EntityType.ITEM)
+			if (isItem(type))
 				builder.append("for ").append(typeId);
 			else {
 				builder.append("from ").append(name);
@@ -91,7 +98,7 @@ public class Logger {
 
 		if (type == null)
 			comp.append(Component.literal("for an unknown entity").withStyle(ChatFormatting.WHITE));
-		else if (type == EntityType.ITEM_FRAME || type == EntityType.ITEM) {
+		else if (isItem(type)) {
 			String typeId = BuiltInRegistries.ENTITY_TYPE.getKey(type).toString();
 			String posString = String.format(" at %.1f %.1f %.1f", pos.x(), pos.y(), pos.z());
 			comp.append(Component.literal("for ").withStyle(ChatFormatting.WHITE));
@@ -129,5 +136,13 @@ public class Logger {
 		comp.append(Component.literal(shortCause).withStyle(ChatFormatting.GRAY));
 		comp.append(Component.literal("\"").withStyle(ChatFormatting.WHITE));
 		return comp;
+	}
+
+	private static boolean isItem(EntityType<?> type) {
+		//?if >=26.2 {
+		/*return type == EntityTypes.ITEM_FRAME || type == EntityTypes.ITEM;
+		*///?} else {
+		return type == EntityType.ITEM_FRAME || type == EntityType.ITEM;
+		//?}
 	}
 }

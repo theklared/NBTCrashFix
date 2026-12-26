@@ -32,7 +32,12 @@ public class WorldProjector {
 	}
 
 	public static WorldProjector fromCamera(Minecraft mc) {
+		//?if >=26.2 {
+		/*Camera cam = mc.gameRenderer.mainCamera();
+		*///?} else {
 		Camera cam = mc.gameRenderer.getMainCamera();
+		//?}
+
 		int width = mc.getWindow().getGuiScaledWidth();
 		int height = mc.getWindow().getGuiScaledHeight();
 		double fov = Math.toRadians(mc.options.fov().get());

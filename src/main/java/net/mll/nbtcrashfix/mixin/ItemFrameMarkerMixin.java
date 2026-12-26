@@ -3,7 +3,12 @@ package net.mll.nbtcrashfix.mixin;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
+
+//?if >=26.2 {
+/*import net.minecraft.client.gui.Hud;
+*///?} else {
 import net.minecraft.client.gui.Gui;
+//?}
 
 //?if >=26.1 {
 /*import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -24,7 +29,12 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
+//?if >=26.2 {
+/*@Mixin(Hud.class)
+*///?} else {
 @Mixin(Gui.class)
+//?}
+
 public class ItemFrameMarkerMixin {
 	//?if >=26.1 {
 	/*@Inject(method = "extractRenderState", at = @At("TAIL"))
@@ -37,7 +47,13 @@ public class ItemFrameMarkerMixin {
 			return;
 
 		Minecraft mc = Minecraft.getInstance();
-		if (mc.level == null || mc.player == null || mc.options.hideGui)
+		//?if >=26.2 {
+		/*boolean guiHidden = mc.gui.hud.isHidden();
+		*///?} else {
+		boolean guiHidden = mc.options.hideGui;
+		//?}
+
+		if (mc.level == null || mc.player == null || guiHidden)
 			return;
 
 		WorldProjector projector = WorldProjector.fromCamera(mc);
