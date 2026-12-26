@@ -35,6 +35,19 @@ NBTCrashFix supports both **Fabric** and **NeoForge** (should cover most users).
 
 > More versions are in development!
 
+## Dependencies
+
+### Fabric
+- [Fabric Loader](https://fabricmc.net/use/installer)
+- [Fabric API](https://modrinth.com/mod/fabric-api/versions?c=release)
+- [owo-lib](https://modrinth.com/mod/owo-lib/versions?c=release&l=fabric)
+- (optional) [ModMenu](https://modrinth.com/mod/modmenu/versions?c=release&l=fabric)
+
+### NeoForge
+- [NeoForge](https://neoforged.net/)
+> NOTE FOR 1.21.9: NeoForge v21.9.16-beta generally does not work. It's recommended to use a different version.
+
+
 ## Configuration
 
 Settings are available in the configuration screen:
@@ -58,18 +71,6 @@ Item Frames are the secondary method of forcing consumption of these packets, th
 | Toggle Marker Text Rendering | Shows the distance to each Item Frame beside its marker. Only has an effect when markers are enabled. | True |
 | Marker Scale Factor | Scales all markers to suit your preference. | 1.0 (min: 0.25, max: 4.0) |
 | Item Frame Marker Color | Defines the color of the markers. | Red (#FF3030) |
-
-## Dependencies
-
-### Fabric
-- [Fabric Loader](https://fabricmc.net/use/installer)
-- [Fabric API](https://modrinth.com/mod/fabric-api/versions?c=release)
-- [owo-lib](https://modrinth.com/mod/owo-lib/versions?c=release&l=fabric)
-- (optional) [ModMenu](https://modrinth.com/mod/modmenu/versions?c=release&l=fabric)
-
-### NeoForge
-- [NeoForge](https://neoforged.net/)
-> NOTE FOR 1.21.9: NeoForge v21.9.16-beta generally does not work. It's recommended to use a different version.
 
 ## Contact
 
