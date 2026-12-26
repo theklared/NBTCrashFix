@@ -2,7 +2,7 @@
 mod.id = "nbtcrashfix"
 mod.name = "NBTCrashFix"
 mod.group = "net.mll"
-mod.version = "2.3.1"
+mod.version = "2.4.1"
 mod.authors = "theklared"
 mod.description = "Simple mod to prevent disconnections upon consuming packets containing malformed NBT data"
 mod.source = "https://github.com/theklared/NBTCrashFix"
