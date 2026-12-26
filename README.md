@@ -20,6 +20,10 @@ NBTCrashFix catches these failures inside the packet decoder, where each frame c
 NBTCrashFix supports both **Fabric** and **NeoForge** (should cover most users).
 
 **Supported game versions:**
+- 26.2
+- 26.1.2
+- 26.1.1
+- 26.1
 - 1.21.11
 - 1.21.10
 - 1.21.9
