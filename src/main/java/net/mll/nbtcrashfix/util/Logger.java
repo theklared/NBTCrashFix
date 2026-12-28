@@ -49,11 +49,11 @@ public class Logger {
 				warn(buildReportString(entityId, packetId, name, uuid, type, pos, cause));
 				if (mc.player != null && ModSettings.get().shouldDisplayLogInChat()) {
 					//? if >=26.2 {
-					/*mc.gui.chatListener().handleSystemMessage(buildReportComponent(name, uuid, type, pos, cause), false);
+					/*mc.gui.chatListener().handleSystemMessage(buildReportComponent(name, uuid, type, pos), false);
 					*///?} elif >=26.1 {
-					/*mc.getChatListener().handleSystemMessage(buildReportComponent(name, uuid, type, pos, cause), false);
+					/*mc.getChatListener().handleSystemMessage(buildReportComponent(name, uuid, type, pos,), false);
 					*///?} else {
-					mc.player.displayClientMessage(buildReportComponent(name, uuid, type, pos, cause), false);
+					mc.player.displayClientMessage(buildReportComponent(name, uuid, type, pos), false);
 					//?}
 				}
 			} catch (Exception ex) {
@@ -92,7 +92,7 @@ public class Logger {
 		return builder.toString();
 	}
 
-	private static Component buildReportComponent(String name, String uuid, EntityType<?> type, Vec3 pos, String cause) {
+	private static Component buildReportComponent(String name, String uuid, EntityType<?> type, Vec3 pos) {
 		MutableComponent comp = Component.literal("[NCF] ").withStyle(ChatFormatting.RED)
 			.append(Component.literal("Dropped malformed packet ").withStyle(ChatFormatting.WHITE));
 
@@ -130,11 +130,6 @@ public class Logger {
 			comp.append(nameComp);
 		}
 
-		// 120 looks fine on what I use (75% text scale, max width), so fuck it
-		String shortCause = cause.length() > 120 ? cause.substring(0, 120) + "..." : cause;
-		comp.append(Component.literal(", cause: \"").withStyle(ChatFormatting.WHITE));
-		comp.append(Component.literal(shortCause).withStyle(ChatFormatting.GRAY));
-		comp.append(Component.literal("\"").withStyle(ChatFormatting.WHITE));
 		return comp;
 	}
 
