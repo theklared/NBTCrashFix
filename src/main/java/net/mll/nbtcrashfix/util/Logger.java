@@ -18,6 +18,8 @@ import net.minecraft.world.phys.Vec3;
 import net.mll.nbtcrashfix.config.ModSettings;
 import org.slf4j.LoggerFactory;
 
+import java.util.Locale;
+
 public class Logger {
 	public static final org.slf4j.Logger LOGGER = LoggerFactory.getLogger("nbtcrashfix");
 
@@ -100,7 +102,7 @@ public class Logger {
 			comp.append(Component.literal("for an unknown entity").withStyle(ChatFormatting.WHITE));
 		else if (isItem(type)) {
 			String typeId = BuiltInRegistries.ENTITY_TYPE.getKey(type).toString();
-			String posString = String.format("%.1f %.1f %.1f", pos.x(), pos.y(), pos.z());
+			String posString = String.format(Locale.ROOT, "%.1f %.1f %.1f", pos.x(), pos.y(), pos.z());
 			comp.append(Component.literal("for ").withStyle(ChatFormatting.WHITE));
 			MutableComponent itemComp = Component.literal(typeId + " at " + posString)
 				.withStyle(style -> style
