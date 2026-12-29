@@ -109,7 +109,7 @@ public class Logger {
 					.withColor(ChatFormatting.WHITE)
 					.withBold(true)
 					//?if >1.21.4 {
-					.withClickEvent(new ClickEvent.RunCommand("/tp" + posString))
+					.withClickEvent(new ClickEvent.RunCommand("/tp " + posString))
 					.withHoverEvent(new HoverEvent.ShowText(Component.literal("Click to TP"))));
 					//?} else {
 					/*.withClickEvent(new ClickEvent(ClickEvent.Action.RUN_COMMAND, "/tp" + posString))
