@@ -27,6 +27,6 @@ side = "BOTH"
 [[dependencies.${id}]]
 modId = "cloth_config"
 type = "required"
-versionRange = "${cloth_config_range}"
+versionRange = ">=${cloth_version}"
 ordering = "NONE"
 side = "CLIENT"

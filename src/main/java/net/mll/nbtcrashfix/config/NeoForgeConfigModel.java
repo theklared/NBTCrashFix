@@ -13,24 +13,37 @@ public class NeoForgeConfigModel {
 
 	static {
 		ModConfigSpec.Builder builder = new ModConfigSpec.Builder();
-		isCrashFixEnabled = builder.define("isCrashFixEnabled", true);
-		shouldDisplayLogInChat = builder.define("shouldDisplayLogInChat", true);
-		isItemFrameMarkerEnabled = builder.define("isItemFrameMarkerEnabled", false);
-		shouldRenderText = builder.define("shouldRenderText", true);
-		itemFrameColor = builder.define("itemFrameColor", "#FFFF3030", NeoForgeConfigModel::isValidColor);
-		renderScaleFactor = builder.defineInRange("renderScaleFactor", 1.0f, 0.25f, 4.0f);
+		Settings def = Settings.DEFAULT;
+
+		isCrashFixEnabled = builder.define("isCrashFixEnabled", def.isCrashFixEnabled());
+		shouldDisplayLogInChat = builder.define("shouldDisplayLogInChat", def.shouldDisplayLogInChat());
+		isItemFrameMarkerEnabled = builder.define("isItemFrameMarkerEnabled", def.isItemFrameMarkerEnabled());
+		shouldRenderText = builder.define("shouldRenderText", def.shouldRenderText());
+		itemFrameColor = builder.define("itemFrameColor", Colors.toHex(def.itemFrameColor()), Colors::isValid);
+		renderScaleFactor = builder.defineInRange("renderScaleFactor", def.renderScaleFactor(), 0.25f, 4.0f);
 		SPEC = builder.build();
 	}
 
-	static boolean isValidColor(Object value) {
-		return value instanceof String s && s.matches("#[0-9A-Fa-f]{8}");
+	public static Settings read() {
+		return new Settings(
+			isCrashFixEnabled.get(),
+			shouldDisplayLogInChat.get(),
+			isItemFrameMarkerEnabled.get(),
+			shouldRenderText.get(),
+			Colors.parse(itemFrameColor.get()),
+			renderScaleFactor.get().floatValue()
+		);
 	}
 
-	public static int parseColor(String s) {
-		return (int) Long.parseLong(s.substring(1), 16);
-	}
+	public static void write(Settings settings) {
+		isCrashFixEnabled.set(settings.isItemFrameMarkerEnabled());
+		shouldDisplayLogInChat.set(settings.shouldDisplayLogInChat());
+		isItemFrameMarkerEnabled.set(settings.isItemFrameMarkerEnabled());
+		shouldRenderText.set(settings.shouldRenderText());
+		itemFrameColor.set(Colors.toHex(settings.itemFrameColor()));
+		renderScaleFactor.set((double) settings.renderScaleFactor());
 
-	public static String toHex(int argb) {
-		return String.format("#%08X", argb);
+		SPEC.save();
+		ModSettings.set(settings);
 	}
 }

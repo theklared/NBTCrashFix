@@ -23,7 +23,7 @@ repositories {
 }
 
 dependencies {
-    implementation "me.shedaniel.cloth:cloth-config-neoforge:21.11.152"
+    implementation "me.shedaniel.cloth:cloth-config-neoforge:${sc.properties.get('deps.cloth_version')}"
 
     // Required for <1.21.11
     compileOnly 'org.jspecify:jspecify:1.0.0'
@@ -83,7 +83,7 @@ tasks.named('processResources') {
         source: 'mod.source',
 
         minecraft: 'mod.mc_compat',
-        cloth_config_range: 'mod.cloth_config_range'
+        cloth_version: 'deps.cloth_version',
     ].each { key, prop -> register(props, key, prop)}
 
     filesMatching('META-INF/neoforge.mods.toml') { expand(props) }

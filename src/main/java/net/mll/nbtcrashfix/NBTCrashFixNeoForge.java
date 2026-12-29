@@ -2,8 +2,8 @@ package net.mll.nbtcrashfix;
 
 //? if neoforge {
 import net.mll.nbtcrashfix.config.ModSettings;
-import net.mll.nbtcrashfix.config.NeoForgeConfigScreen;
-import net.mll.nbtcrashfix.config.Settings;
+import net.mll.nbtcrashfix.config.NeoForgeConfigModel;
+import net.mll.nbtcrashfix.config.ScreenFactory;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
@@ -17,23 +17,17 @@ import static net.mll.nbtcrashfix.config.NeoForgeConfigModel.*;
 public class NBTCrashFixNeoForge {
     public NBTCrashFixNeoForge(IEventBus modEventBus, ModContainer modContainer) {
         modContainer.registerConfig(ModConfig.Type.CLIENT, SPEC);
+        modEventBus.addListener(ModConfigEvent.Loading.class, e -> sync(e.getConfig()));
+        modEventBus.addListener(ModConfigEvent.Reloading.class, e -> sync(e.getConfig()));
         modContainer.registerExtensionPoint(
             IConfigScreenFactory.class,
-            (c, parent) -> NeoForgeConfigScreen.create(parent)
+            (c, parent) -> ScreenFactory.create(parent, NeoForgeConfigModel::write)
         );
-        modEventBus.addListener(this::onConfig);
     }
 
-    private void onConfig(ModConfigEvent event) {
-        if (event.getConfig().getSpec() == SPEC)
-            ModSettings.set(new Settings(
-                isCrashFixEnabled.get(),
-                shouldDisplayLogInChat.get(),
-                isItemFrameMarkerEnabled.get(),
-                shouldRenderText.get(),
-                parseColor(itemFrameColor.get()),
-                renderScaleFactor.get().floatValue()
-            ));
+    private static void sync(ModConfig config) {
+        if (config.getSpec() == NeoForgeConfigModel.SPEC)
+            ModSettings.set(NeoForgeConfigModel.read());
     }
 }
 //?}

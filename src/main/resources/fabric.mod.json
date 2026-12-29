@@ -14,6 +14,9 @@
   "entrypoints": {
     "client": [
       "net.mll.nbtcrashfix.NBTCrashFixFabric"
+    ],
+    "modmenu": [
+      "net.mll.nbtcrashfix.config.ModMenuImpl"
     ]
   },
   "mixins": [
@@ -24,7 +27,7 @@
     "fabricloader": ">=${fabric_loader}",
     "minecraft": "${minecraft}",
     "fabric-api": "${fabric_api_range}",
-    "owo": "${owo_range}"
+    "cloth-config": ">=${cloth_version}"
   },
   "suggests": {
     "modmenu": ">=${modmenu_version}"

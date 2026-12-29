@@ -17,14 +17,12 @@ loomx.loom_version = "1.20.0-alpha.35"
 
 ["26.2"]
 mod.mc_releases = ["26.2"]
+deps.cloth_version = "26.2.171"
 
 [fabric."26.2"]
 mod.mc_compat = "26.2"
 mod.fabric_api_range = ">=0.161.2"
-mod.owo_range = ">=0.13.1"
-
 deps.fabric_api = "0.161.2+26.2"
-deps.owo_version = "0.13.1+26.2"
 deps.modmenu_version = "20.0.5"
 
 [neoforge."26.2"]
@@ -34,14 +32,12 @@ deps.neo_loader = "26.2.0.95"
 
 ["26.1"]
 mod.mc_releases = ["26.1", "26.1.1", "26.1.2"]
+deps.cloth_version = "26.1.170"
 
 [fabric."26.1"]
 mod.mc_compat = ">=26.1 <=26.1.2"
 mod.fabric_api_range = ">=0.155.5"
-mod.owo_range = ">=0.13.1"
-
 deps.fabric_api = "0.155.5+26.1.2"
-deps.owo_version = "0.13.1+26.1"
 deps.modmenu_version = "18.0.2"
 
 [neoforge."26.1"]
@@ -51,68 +47,56 @@ deps.neo_loader = "26.1.0.19-beta"
 
 ["1.21.11"]
 mod.mc_releases = ["1.21.11"]
+deps.cloth_version = "21.11.169"
 
 [fabric."1.21.11"]
 mod.mc_compat = "1.21.11"
 mod.fabric_api_range = ">=0.141.6"
-mod.owo_range = ">=0.13.0"
-
 deps.fabric_api = "0.141.6+1.21.11"
-deps.owo_version = "0.13.0+1.21.11"
 deps.modmenu_version = "17.0.1"
 
 [neoforge."1.21.11"]
 mod.mc_compat = "[1.21.11]"
-mod.cloth_config_range = ">=21.11.169"
 deps.neo_loader = "21.11.48"
 
 ["1.21.10"]
 mod.mc_releases = ["1.21.10", "1.21.9", "1.21.8", "1.21.7", "1.21.6"]
+deps.cloth_version = "19.0.167"
 
 [fabric."1.21.10"]
 mod.mc_compat = ">=1.21.6 <=1.21.10"
 mod.fabric_api_range = ">=0.128.2"
-mod.owo_range = ">=0.12.23"
-
 deps.fabric_api = "0.138.4+1.21.10"
-deps.owo_version = "0.12.24+1.21.9"
 deps.modmenu_version = "15.0.2"
 
 [neoforge."1.21.10"]
 mod.mc_compat = "[1.21.6,1.21.10]"
-mod.cloth_config_range = ">=19.0.167"
 deps.neo_loader = "21.6.20-beta"
 
 ["1.21.5"]
 mod.mc_releases = ["1.21.5"]
+deps.cloth_version = "18.0.145"
 
 [fabric."1.21.5"]
 mod.mc_compat = "1.21.5"
 mod.fabric_api_range = ">=0.128.2"
-mod.owo_range = ">=0.12.21"
-
 deps.fabric_api = "0.128.2+1.21.5"
-deps.owo_version = "0.12.21+1.21.5"
 deps.modmenu_version = "14.0.2"
 
 [neoforge."1.21.5"]
 mod.mc_compat = "[1.21.5]"
-mod.cloth_config_range = ">=18.0.145"
 deps.neo_loader = "21.5.101"
 
 ["1.21.4"]
 mod.mc_releases = ["1.21.4"]
+deps.cloth_version = "17.0.142"
 
 [fabric."1.21.4"]
 mod.mc_compat = "1.21.4"
 mod.fabric_api_range = ">=0.119.4"
-mod.owo_range = ">=0.12.20"
-
 deps.fabric_api = "0.119.4+1.21.4"
-deps.owo_version = "0.12.20+1.21.4"
 deps.modmenu_version = "13.0.2"
 
 [neoforge."1.21.4"]
 mod.mc_compat = "[1.21.4]"
-mod.cloth_config_range = ">=17.0.142"
 deps.neo_loader = "21.4.161"
