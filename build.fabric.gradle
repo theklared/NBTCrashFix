@@ -58,7 +58,7 @@ dependencies {
      * @see <a href="https://github.com/FabricMC/fabric">List of Fabric API modules</a>
      */
     def fapi = { String... modules ->
-        modules.each { modImplementation fabricApi.module(it, sc.properties.get('deps.fabric_api')) }
+        modules.each { modImplementation fabricApi.module(it, sc.properties.get('deps.fabric_api_version')) }
     }
 
     minecraft "com.mojang:minecraft:${sc.current.version}"
@@ -79,7 +79,7 @@ dependencies {
 
     // testing
     modImplementation("com.terraformersmc:modmenu:${sc.properties.get('deps.modmenu_version')}")
-    modImplementation("net.fabricmc.fabric-api:fabric-api:${sc.properties.get('deps.fabric_api')}")
+    modImplementation("net.fabricmc.fabric-api:fabric-api:${sc.properties.get('deps.fabric_api_version')}")
 }
 
 java {
@@ -120,10 +120,13 @@ tasks.named('processResources') {
 
         minecraft: 'mod.mc_compat',
         fabric_loader: 'deps.fabric_loader',
-        fabric_api_range: 'mod.fabric_api_range',
         cloth_version: 'deps.cloth_version',
         modmenu_version: 'deps.modmenu_version',
     ].each { key, prop -> register(props, key, prop)}
+
+    def fapiMin = sc.properties.get('deps.fabric_api_version').toString().tokenize('+')[0]
+    inputs.property('fabric_api_min', fapiMin)
+    props.fabric_api_min = fapiMin
     filesMatching('fabric.mod.json') { expand(props) }
 
     def mixinJava = "JAVA_${requiredJava.majorVersion}"

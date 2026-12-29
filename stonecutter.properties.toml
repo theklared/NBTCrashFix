@@ -21,8 +21,7 @@ deps.cloth_version = "26.2.171"
 
 [fabric."26.2"]
 mod.mc_compat = "26.2"
-mod.fabric_api_range = ">=0.161.2"
-deps.fabric_api = "0.161.2+26.2"
+deps.fabric_api_version = "0.161.2+26.2"
 deps.modmenu_version = "20.0.5"
 
 [neoforge."26.2"]
@@ -36,8 +35,7 @@ deps.cloth_version = "26.1.170"
 
 [fabric."26.1"]
 mod.mc_compat = ">=26.1 <=26.1.2"
-mod.fabric_api_range = ">=0.155.5"
-deps.fabric_api = "0.155.5+26.1.2"
+deps.fabric_api_version = "0.155.5+26.1.2"
 deps.modmenu_version = "18.0.2"
 
 [neoforge."26.1"]
@@ -51,8 +49,7 @@ deps.cloth_version = "21.11.169"
 
 [fabric."1.21.11"]
 mod.mc_compat = "1.21.11"
-mod.fabric_api_range = ">=0.141.6"
-deps.fabric_api = "0.141.6+1.21.11"
+deps.fabric_api_version = "0.141.6+1.21.11"
 deps.modmenu_version = "17.0.1"
 
 [neoforge."1.21.11"]
@@ -65,8 +62,7 @@ deps.cloth_version = "19.0.167"
 
 [fabric."1.21.10"]
 mod.mc_compat = ">=1.21.6 <=1.21.10"
-mod.fabric_api_range = ">=0.128.2"
-deps.fabric_api = "0.138.4+1.21.10"
+deps.fabric_api_version = "0.128.2+1.21.6"
 deps.modmenu_version = "15.0.2"
 
 [neoforge."1.21.10"]
@@ -79,8 +75,7 @@ deps.cloth_version = "18.0.145"
 
 [fabric."1.21.5"]
 mod.mc_compat = "1.21.5"
-mod.fabric_api_range = ">=0.128.2"
-deps.fabric_api = "0.128.2+1.21.5"
+deps.fabric_api_version = "0.128.2+1.21.5"
 deps.modmenu_version = "14.0.2"
 
 [neoforge."1.21.5"]
@@ -93,8 +88,7 @@ deps.cloth_version = "17.0.142"
 
 [fabric."1.21.4"]
 mod.mc_compat = "1.21.4"
-mod.fabric_api_range = ">=0.119.4"
-deps.fabric_api = "0.119.4+1.21.4"
+deps.fabric_api_version = "0.119.4+1.21.4"
 deps.modmenu_version = "13.0.2"
 
 [neoforge."1.21.4"]
