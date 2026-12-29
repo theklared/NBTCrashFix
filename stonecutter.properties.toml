@@ -11,8 +11,8 @@ deps.fabric_loader = "0.20.1"
 loomx.loom_version = "1.20.0-alpha.35"
 
 # https://modrinth.com/mod/fabric-api/versions?c=release
-# https://modrinth.com/mod/owo-lib/versions?c=release
 # https://modrinth.com/mod/modmenu/versions?c=release
+# https://modrinth.com/mod/cloth-config/versions?c=release
 # https://neoforged.net/
 
 ["26.2"]
