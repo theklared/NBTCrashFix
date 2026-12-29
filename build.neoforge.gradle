@@ -63,7 +63,7 @@ java {
 }
 
 sourceSets.main.java {
-    exclude '**/FabricConfigModel.java', '**/NBTCrashFixFabric.java'
+    exclude '**/FabricConfigModel.java', '**/NBTCrashFixFabric.java', '**/ModMenuImpl.java'
 }
 
 tasks.named('processResources') {
