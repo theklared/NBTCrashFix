@@ -1,6 +1,9 @@
 package net.mll.nbtcrashfix.mixin;
 
+//?if <26.4 {
 import net.minecraft.client.DeltaTracker;
+//?}
+
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 
@@ -36,7 +39,10 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 //?}
 
 public class ItemFrameMarkerMixin {
-	//?if >=26.1 {
+	//?if >=26.4 {
+	/*@Inject(method = "extractRenderState", at = @At("TAIL"))
+	private void NCF$markers(GuiGraphicsExtractor g, CallbackInfo ci) {
+	*///?} elif >=26.1 {
 	/*@Inject(method = "extractRenderState", at = @At("TAIL"))
 	private void NCF$markers(GuiGraphicsExtractor g, DeltaTracker deltaTracker, CallbackInfo ci) {
 	*///?} else {
