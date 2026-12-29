@@ -53,7 +53,7 @@ public class Logger {
 					//? if >=26.2 {
 					/*mc.gui.chatListener().handleSystemMessage(buildReportComponent(name, uuid, type, pos), false);
 					*///?} elif >=26.1 {
-					/*mc.getChatListener().handleSystemMessage(buildReportComponent(name, uuid, type, pos,), false);
+					/*mc.getChatListener().handleSystemMessage(buildReportComponent(name, uuid, type, pos), false);
 					*///?} else {
 					mc.player.displayClientMessage(buildReportComponent(name, uuid, type, pos), false);
 					//?}
