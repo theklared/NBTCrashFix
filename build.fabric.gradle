@@ -94,7 +94,7 @@ java {
 }
 
 sourceSets.main.java {
-    exclude '**/NBTCrashFixNeoForge.java', '**/NeoForgeConfigModel.java', '**/NeoForgeConfigScreen.java'
+    exclude '**/NBTCrashFixNeoForge.java', '**/NeoForgeConfigModel.java'
 }
 
 tasks.withType(ProcessResources).configureEach {
