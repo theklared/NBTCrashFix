@@ -39,17 +39,16 @@ NBTCrashFix supports both **Fabric** and **NeoForge** (should cover most users).
 > More versions are in development!
 
 ## Dependencies
+- [Cloth Config](https://modrinth.com/mod/cloth-config/versions?c=release&l=fabric&l=neoforge)
 
 ### Fabric
 - [Fabric Loader](https://fabricmc.net/use/installer)
 - [Fabric API](https://modrinth.com/mod/fabric-api/versions?c=release)
-- [owo-lib](https://modrinth.com/mod/owo-lib/versions?c=release&l=fabric)
 - (optional) [ModMenu](https://modrinth.com/mod/modmenu/versions?c=release&l=fabric)
 
 ### NeoForge
 - [NeoForge](https://neoforged.net/)
 > NOTE FOR 1.21.9: NeoForge v21.9.16-beta generally does not work. It's recommended to use a different version.
-
 
 ## Configuration
 
