@@ -15,19 +15,28 @@ NBTCrashFix catches these failures inside the packet decoder, where each frame c
 3. Log a report to the logs containing: packet ID, entity ID, holder's name & UUID, entity type, position, and the root cause.
 4. Optionally display the same report with the holder's name clickable to copy their UUID, and position clickable to quickly TP.
 
-### Support
+## Installation
 
-NBTCrashFix supports both **Fabric** and **NeoForge** (should cover most users) for versions **1.21.4 to 26.4.1**
+NBTCrashFix supports all versions above **1.21.4** for both **Fabric and NeoForge**.
 
-## Dependencies
+1. Install your desired versions from [releases](https://github.com/theklared/NBTCrashFix/releases/latest).
+2. Install the necessary dependencies for your version and mod loader. See [dependencies](https://github.com/theklared/NBTCrashFix#dependencies).
+
+Installing mods depends on which launcher or client you use. You can find a guide for most of them below:
+- Regular Minecraft Launcher
+- Modrinth Launcher
+- [Lunar Client](docs/lunar/LUNAR_CLIENT.md)
+- Prism/MultiMC
+
+### Dependencies
 - [Cloth Config](https://modrinth.com/mod/cloth-config/versions?c=release&l=fabric&l=neoforge)
 
-### Fabric
+#### Fabric
 - [Fabric Loader](https://fabricmc.net/use/installer)
 - [Fabric API](https://modrinth.com/mod/fabric-api/versions?c=release)
 - (optional) [ModMenu](https://modrinth.com/mod/modmenu/versions?c=release&l=fabric)
 
-### NeoForge
+#### NeoForge
 - [NeoForge](https://neoforged.net/)
 > NOTE FOR 1.21.9: NeoForge v21.9.16-beta generally does not work. It's recommended to use a different version.
 
