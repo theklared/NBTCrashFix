@@ -17,7 +17,7 @@ NBTCrashFix catches these failures inside the packet decoder, where each frame c
 
 ## Installation
 
-NBTCrashFix supports all versions above **1.21.4** for both **Fabric and NeoForge**.
+NBTCrashFix supports versions **1.21.4 to 26.4.1** for both **Fabric and NeoForge**.
 
 Start by installing your desired version from [releases](https://github.com/theklared/NBTCrashFix/releases/latest).
 
