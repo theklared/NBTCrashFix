@@ -3,7 +3,7 @@
 Note: This guide uses Fabric. As far as I'm aware, Lunar doesn't support NeoForge.
 
 > [!NOTE]
-> This guide uses Fabric. As far as I'm aware, Lunar doesn't support NeoForge.
+> This guide uses Fabric. As far as I'm aware, Lunar doesn't support NeoForge.<br>
 > The Item Frame markers are a bit choppy. I imagine Lunar touched on some of the rendering logic. This probably won't be fixed.
 
 ## 1. Open the Versions menu
