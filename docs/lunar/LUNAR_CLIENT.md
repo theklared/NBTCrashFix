@@ -23,7 +23,9 @@ Launch Lunar Client. In the sidebar on the left, click **"Versions"**.
 ## 3. Add the mod
 
 Drop the downloaded `nbtcrashfix-fabric-<version>.jar` directly into the screen, then click the blue **Add Content** button.
-You should see an error after adding the mod. This is expected.
+
+> [!IMPORTANT]
+> You should see an error after adding the mod. This is expected, and we fix it in the next step.
 
 <img src="docs/lunar/3.png" width="750">
 
