@@ -10,7 +10,7 @@ Note: This guide uses Fabric. As far as I'm aware, Lunar doesn't support NeoForg
 
 Launch Lunar Client. In the sidebar on the left, click **"Versions"**.
 
-<img src="docs/lunar/1.png" width="750">
+<img src="1.png" width="750">
 
 ## 2. Select your version
 
@@ -18,7 +18,7 @@ Launch Lunar Client. In the sidebar on the left, click **"Versions"**.
 2. In the bottom-right corner, select **"Lunar + Fabric"**.
 3. Click the gear icon.
 
-<img src="docs/lunar/2.png" width="750">
+<img src="2.png" width="750">
 
 ## 3. Add the mod
 
@@ -27,7 +27,7 @@ Drop the downloaded `nbtcrashfix-fabric-<version>.jar` directly into the screen,
 > [!IMPORTANT]
 > You should see an error after adding the mod. This is expected, and we fix it in the next step.
 
-<img src="docs/lunar/3.png" width="750">
+<img src="3.png" width="750">
 
 ## 4. Install the dependencies
 
@@ -39,7 +39,7 @@ Drop the downloaded `nbtcrashfix-fabric-<version>.jar` directly into the screen,
 
 3. Click the left arrow in the top-left corner to return to your mods page.
 
-<img src="docs/lunar/4.png" width="750">
+<img src="4.png" width="750">
 
 ## Done
 
