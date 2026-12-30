@@ -19,8 +19,7 @@ NBTCrashFix catches these failures inside the packet decoder, where each frame c
 
 NBTCrashFix supports all versions above **1.21.4** for both **Fabric and NeoForge**.
 
-1. Install your desired versions from [releases](https://github.com/theklared/NBTCrashFix/releases/latest).
-2. Install the necessary dependencies for your version and mod loader. See [dependencies](https://github.com/theklared/NBTCrashFix#dependencies).
+Start by installing your desired version from [releases](https://github.com/theklared/NBTCrashFix/releases/latest).
 
 Installing mods depends on which launcher or client you use. You can find a guide for most of them below:
 - Regular Minecraft Launcher
