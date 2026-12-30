@@ -25,7 +25,7 @@ Installing mods depends on which launcher or client you use. You can find a guid
 - Regular Minecraft Launcher
 - Modrinth Launcher
 - [Lunar Client](docs/lunar/LUNAR_CLIENT.md)
-- Prism/MultiMC
+- [Prism/MultiMC](docs/prism/PRISM.md)
 
 ### Dependencies
 - [Cloth Config](https://modrinth.com/mod/cloth-config/versions?c=release&l=fabric&l=neoforge)
