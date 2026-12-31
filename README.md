@@ -22,7 +22,7 @@ NBTCrashFix supports versions **1.21.4 to 26.4.1** for both **Fabric and NeoForg
 Start by installing your desired version from [releases](https://github.com/theklared/NBTCrashFix/releases/latest).
 
 Installing mods depends on which launcher or client you use. You can find a guide for most of them below:
-- Regular Minecraft Launcher
+- [Regular Minecraft Launcher](docs/minecraft/MINECRAFT.md)
 - [Modrinth Launcher](docs/modrinth/MODRINTH.md)
 - [Lunar Client](docs/lunar/LUNAR_CLIENT.md)
 - [Prism/MultiMC](docs/prism/PRISM.md)
