@@ -23,7 +23,7 @@ Start by installing your desired version from [releases](https://github.com/thek
 
 Installing mods depends on which launcher or client you use. You can find a guide for most of them below:
 - Regular Minecraft Launcher
-- Modrinth Launcher
+- [Modrinth Launcher](docs/modrinth/MODRINTH.md)
 - [Lunar Client](docs/lunar/LUNAR_CLIENT.md)
 - [Prism/MultiMC](docs/prism/PRISM.md)
 
