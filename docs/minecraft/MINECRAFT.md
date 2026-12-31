@@ -6,8 +6,6 @@ NBTCrashFix supports both **Fabric and NeoForge**. Refer to the guides below to 
 - [Fabric](https://docs.fabricmc.net/players/installing-fabric/)
 - [NeoForge](https://docs.neoforged.net/user/docs/client/)
 
-<img src="1.png" width="750">
-
 ## 2. Install the mods
 
 1. Locate your mods folder. Run the command for your specific operating system:
